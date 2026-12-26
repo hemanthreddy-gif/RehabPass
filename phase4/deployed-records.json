@@ -1,0 +1,153 @@
+{
+  "started": "2026-12-26T05:49:09.294Z",
+  "target": "https://rehabpass.vercel.app",
+  "issuer": "https://launch.smarthealthit.org/v/r4/sim/WzMsIjRkNTg0NjVjLTQ3MDMtNGMzNi1hYjhmLTJmOTM1ZGM0YmVlNywyYTg5ZWU0MC02MDZmLTRkZjItOWU3Ny04MGFlYjEzMDRmNGYsNjM3MzEwNDctYjVhOS00YjA1LWExNGItOGNmNjUwN2VmYzk4LDM5Y2M5ZDc2LTA5NTItNGRlZC05YjM5LWI5N2QxZTQzYjljZiw1MTQxNzAwIiwiIiwiQVVUTyIsMCwwLDAsIiIsImh0dHBzOi8vcmVoYWJwYXNzLnZlcmNlbC5hcHAvaW5kZXguaHRtbCIsInJlaGFicGFzcy1waGFzZTEiLCIiLCIiLCIiLCIiLDAsMiwiIl0/fhir",
+  "clientId": "rehabpass-phase1",
+  "requestedScope": "launch/patient patient/Patient.r patient/Observation.rs patient/MedicationRequest.rs patient/Condition.rs patient/Procedure.rs patient/AllergyIntolerance.rs patient/Immunization.rs patient/Encounter.rs patient/CarePlan.rs",
+  "redirectUri": "https://rehabpass.vercel.app/index.html",
+  "patients": [
+    {
+      "name": "Adolfo Marquardt",
+      "id": "63731047-b5a9-4b05-a14b-8cf6507efc98",
+      "exchange": {
+        "pkce": true,
+        "codeVerifier": true,
+        "token": 200,
+        "patientBearer": true,
+        "patient": 200
+      },
+      "grantedScope": "launch/patient patient/Patient.r patient/Observation.rs patient/MedicationRequest.rs patient/Condition.rs patient/Procedure.rs patient/AllergyIntolerance.rs patient/Immunization.rs patient/Encounter.rs patient/CarePlan.rs",
+      "dataCounts": {
+        "Observation": 106,
+        "MedicationRequest": 7,
+        "Condition": 7,
+        "Procedure": 24,
+        "AllergyIntolerance": 1,
+        "Immunization": 13,
+        "Encounter": 22,
+        "CarePlan": 5
+      },
+      "viewports": {
+        "390": [
+          "Overview",
+          "Vital signs",
+          "Lab results",
+          "Medication review",
+          "Conditions & procedures",
+          "Allergies",
+          "Immunizations",
+          "Visits",
+          "Timeline",
+          "My rehab",
+          "Digital passport"
+        ],
+        "1440": [
+          "Overview",
+          "Vital signs",
+          "Lab results",
+          "Medication review",
+          "Conditions & procedures",
+          "Allergies",
+          "Immunizations",
+          "Visits",
+          "Timeline",
+          "My rehab",
+          "Digital passport"
+        ]
+      },
+      "accessibility": [],
+      "datedComparison": "Blood pressure\n123 / 84.2 mmHg\n9 Jun 2020 · 2391 days ago\nPrevious · 126 / 76.5 mmHg · 4 Jun 2019",
+      "mobilityPrompt": "No matching mobility assessment was identified. How do you currently walk?",
+      "interactions": [
+        "chart and exact-value table",
+        "empty search",
+        "dated medication self-report",
+        "visit detail keyboard return",
+        "timeline type and date filters",
+        "declined intake response",
+        "opt-in selection and invalidated preview",
+        "sign-out"
+      ]
+    },
+    {
+      "name": "Alden Considine",
+      "id": "39cc9d76-0952-4ded-9b39-b97d1e43b9cf",
+      "exchange": {
+        "pkce": true,
+        "codeVerifier": true,
+        "token": 200,
+        "patientBearer": true,
+        "patient": 200
+      },
+      "grantedScope": "launch/patient patient/Patient.r patient/Observation.rs patient/MedicationRequest.rs patient/Condition.rs patient/Procedure.rs patient/AllergyIntolerance.rs patient/Immunization.rs patient/Encounter.rs patient/CarePlan.rs",
+      "dataCounts": {
+        "Observation": 185,
+        "MedicationRequest": 2,
+        "Condition": 8,
+        "Procedure": 8,
+        "AllergyIntolerance": 2,
+        "Immunization": 13,
+        "Encounter": 21,
+        "CarePlan": 3
+      },
+      "viewports": {
+        "390": [
+          "Overview",
+          "Vital signs",
+          "Lab results",
+          "Medication review",
+          "Conditions & procedures",
+          "Allergies",
+          "Immunizations",
+          "Visits",
+          "Timeline",
+          "My rehab",
+          "Digital passport"
+        ],
+        "1440": [
+          "Overview",
+          "Vital signs",
+          "Lab results",
+          "Medication review",
+          "Conditions & procedures",
+          "Allergies",
+          "Immunizations",
+          "Visits",
+          "Timeline",
+          "My rehab",
+          "Digital passport"
+        ]
+      },
+      "accessibility": [],
+      "datedComparison": "Blood pressure\n115 / 84.5 mmHg\n23 Jul 2020 · 2347 days ago\nPrevious · 132 / 86.3 mmHg · 18 Jul 2019",
+      "mobilityPrompt": "No matching mobility assessment was identified. How do you currently walk?",
+      "interactions": [
+        "chart and exact-value table",
+        "empty search",
+        "dated medication self-report",
+        "visit detail keyboard return",
+        "timeline type and date filters",
+        "declined intake response",
+        "opt-in selection and invalidated preview",
+        "sign-out"
+      ]
+    }
+  ],
+  "builtFiles": {
+    "index.html": "d61c7a0e627b4c89dd4b4f1e160cf096d7728bf42bcf755ede8c6647cb681690",
+    "assets/app-DTeyOeOT.js": "8d0c846b08186cfd5f69c53f7a46055a9f57318714bde8cd10b28e85ccef7273",
+    "assets/style-CQtrVxJe.css": "bd96ab66af609e1b7d91346bb448686ae0a531c660bc02aa9a576e1e3b2eea24",
+    "assets/style-DLog1HFc.js": "1dcf61ae560a6f3a5135b48d94310faa4067faeb95fa33b25498c6651f1afc87",
+    "assets/viewer-D6w83iQH.js": "288d65b5b9f4d7cdc536b913f2a46348499c1ed9233b4cc3fbfcbd07d3f44c22"
+  },
+  "failureChecks": [
+    "Abandoned login cleared pending SMART state on return",
+    "HTTP 401 during authorized search ended session and cleared patient view",
+    "Deny selected, no code exchange; signed-out entry clears state",
+    "HTTP 403 shown as denied",
+    "denied entries unavailable to preview",
+    "live retry recovered allergy rows",
+    "sign-out with pending request cleared record"
+  ],
+  "completed": "2026-12-26T05:50:07.669Z"
+}
