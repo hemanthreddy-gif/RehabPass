@@ -8,7 +8,7 @@
     "verify": "node phase1/verify.mjs",
     "start:phase1": "node phase1/server.mjs",
     "build": "tsc --noEmit && vite build",
-    "test": "node --experimental-strip-types --test phase2/records.test.mjs phase3/store.test.mjs",
+    "test": "node --experimental-strip-types --test phase2/records.test.mjs phase3/store.test.mjs phase4/private-store.test.mjs",
     "verify:phase2": "npm run build && node phase2/verify.mjs",
     "verify:phase3": "npm run build && node phase3/verify.mjs"
   },

@@ -3,7 +3,7 @@ import { readFile, readdir, writeFile } from "node:fs/promises";
 import { createHash } from "node:crypto";
 import { createRequire } from "node:module";
 import { chromium } from "playwright-core";
-import { origin as localOrigin, issuerFor, candidates } from "../phase1/config.mjs";
+import { origin as localOrigin, issuerFor, candidates, scope, clientId } from "../phase1/config.mjs";
 import { start } from "./server.mjs";
 const require = createRequire(import.meta.url);
 const deployed = process.argv.includes("--deployed");
@@ -15,6 +15,10 @@ let browser,
 const report = {
   started: new Date().toISOString(),
   target: origin,
+  issuer,
+  clientId,
+  requestedScope: scope,
+  redirectUri: origin + "/index.html",
   patients: [],
   builtFiles: {},
 };
@@ -329,6 +333,8 @@ try {
           exchange.patient = res.status();
       });
       stage = name + " launch";
+      const grantedScope = page.waitForResponse(res => res.url() === issuer.replace(/\/fhir$/, "/auth/token") && res.request().method() === "POST")
+        .then(async res => (await res.json()).scope || "not reported");
       await login(page, id);
       stage = name + " inventory";
       await page
@@ -360,6 +366,7 @@ try {
         name,
         id,
         exchange,
+        grantedScope: await grantedScope,
         dataCounts,
         viewports: {},
         accessibility: [],
