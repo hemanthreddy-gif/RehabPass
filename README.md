@@ -14,6 +14,16 @@ A patient-facing SMART on FHIR R4 passport for a first rehabilitation visit. Pat
 
 The course starter offers a patient summary and QR sharing. RehabPass adds dated comparisons, medication review alongside the original order, questions about missing rehabilitation information and consent for individual entries. A patient can bring a historic blood pressure reading and a new walking goal to the clinic without retyping the reading or disclosing unrelated prescriptions. [Course starter](https://github.com/samoanGuy7/Smart-App) · [Application navigation](src/main.tsx)
 
+```mermaid
+flowchart LR
+    S[SMART Health IT R4] <-->|Authorized patient reads| P[Patient browser]
+    P --> V[Select records and review the passport]
+    V -->|Encrypt approved snapshot| H[Private share storage]
+    P -->|Link and separate passcode| R[Recipient browser]
+    H -->|Encrypted file after access checks| R
+    R --> D[Decrypt and display read-only passport]
+```
+
 ## Requirement 2 — FHIR retrieval and use
 
 After approval, the app reads `GET Patient/{token.patient}` and checks the returned identity. For each of the eight clinical types it requests `GET {type}?patient={id}&_count=250`. It follows same-service pagination, checks each entry's patient reference, removes duplicates and labels incomplete sections. The counts below came from separate authorized synthetic sessions. [Authorized Patient read](src/smart/authorize.mjs) · [Search and pagination](src/smart/search.mjs) · [Record mapping](src/records.ts)
