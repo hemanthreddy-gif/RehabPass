@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 import { authorize, completeLaunch, search } from "./smart/authorize.mjs";
 import { kinds } from "./smart/config.mjs";
+import { PatientPicker } from "./patient-picker";
 import {
   age,
   confirmed,
@@ -87,7 +88,19 @@ function Cover() {
 }
 function Gate({ message, busy }: { message: string; busy: boolean }) {
   const [starting, setStarting] = useState(false),
+    [choosing, setChoosing] = useState(false),
     [error, setError] = useState("");
+  const cancelPicker = useCallback(() => setChoosing(false), []);
+  const signIn = useCallback(async (id: string) => {
+    setChoosing(false);
+    setStarting(true);
+    try {
+      await authorize(id);
+    } catch {
+      setError("Sign-in could not start. Check your connection and try again.");
+      setStarting(false);
+    }
+  }, []);
   return (
     <div className="gate">
       <header>
@@ -119,16 +132,9 @@ function Gate({ message, busy }: { message: string; busy: boolean }) {
             <button
               className="primary"
               disabled={starting}
-              onClick={async () => {
-                setStarting(true);
-                try {
-                  await authorize();
-                } catch {
-                  setError(
-                    "Sign-in could not start. Check your connection and try again.",
-                  );
-                  setStarting(false);
-                }
+              onClick={() => {
+                setError("");
+                setChoosing(true);
               }}
             >
               {starting ? "Connecting…" : "Sign in to your passport"}
@@ -139,6 +145,7 @@ function Gate({ message, busy }: { message: string; busy: boolean }) {
             <LockKeyhole size={14} /> Patient standalone sign-in through SMART
             Health IT
           </small>
+          {choosing && <PatientPicker onCancel={cancelPicker} onSelect={signIn} />}
         </div>
         <Cover />
       </main>

@@ -5,7 +5,7 @@ A patient-facing SMART on FHIR R4 passport for a first rehabilitation visit. Pat
 ## Launch the demonstration
 
 1. Open [RehabPass](https://rehabpass.vercel.app/launch.html) and choose **Sign in to your passport**. The SMART Health IT R4 sandbox, patient standalone mode and callback are preconfigured.
-2. Select **Adolfo Marquardt** or **Alden Considine**, choose **Login**, then **Approve**. A successful launch shows that patient's name and record coverage on **Overview**. The course simulator offers a configured shortlist. Each approval gives RehabPass access to the selected patient's records.
+2. In the SMART Health IT patient directory, search by name and press **Enter**, or use **Next** to browse the available R4 synthetic patients. For the HL7 demo, search **Marquardt** or **Considine**, check **Adolfo Marquardt** or **Alden Considine**, and choose **OK**. Confirm the name on the course login screen, choose **Login**, then **Approve**. The same patient's name and record coverage appear on **Overview**.
 3. Under **Records → Vital signs**, inspect a dated reading and switch between chart and table. Open an order in **Medication review** and mark it **Unsure**. Enter a walking goal in **My rehab**.
 4. In **Share**, select the reading, reviewed prescription and goal. Leave a second prescription unchecked. Choose **Preview selected entries**, inspect the document, choose an expiry and select **Encrypt and create link**.
 5. Copy the link into a separate private browser window and enter the passcode separately. Compare the recipient's view with the preview. Revoke the share in the patient window and try reopening it as the recipient. Sign out when finished.
@@ -45,7 +45,7 @@ After approval, the app reads `GET Patient/{token.patient}` and checks the retur
 | Component | Deployed implementation |
 |---|---|
 | Launch type | Patient standalone. The patient starts in RehabPass. The configured issuer supplies the course login screen. The token response supplies patient context. |
-| FHIR base and discovery | The SDK reads `{iss}/.well-known/smart-configuration` for the authorization and token endpoints. [Exact deployed FHIR base](https://launch.smarthealthit.org/v/r4/sim/WzMsIjRkNTg0NjVjLTQ3MDMtNGMzNi1hYjhmLTJmOTM1ZGM0YmVlNywyYTg5ZWU0MC02MDZmLTRkZjItOWU3Ny04MGFlYjEzMDRmNGYsNjM3MzEwNDctYjVhOS00YjA1LWExNGItOGNmNjUwN2VmYzk4LDM5Y2M5ZDc2LTA5NTItNGRlZC05YjM5LWI5N2QxZTQzYjljZiw1MTQxNzAwIiwiIiwiQVVUTyIsMCwwLDAsIiIsImh0dHBzOi8vcmVoYWJwYXNzLnZlcmNlbC5hcHAvaW5kZXguaHRtbCIsInJlaGFicGFzcy1waGFzZTEiLCIiLCIiLCIiLCIiLDAsMiwiIl0/fhir) · [Discovery document](https://launch.smarthealthit.org/v/r4/sim/WzMsIjRkNTg0NjVjLTQ3MDMtNGMzNi1hYjhmLTJmOTM1ZGM0YmVlNywyYTg5ZWU0MC02MDZmLTRkZjItOWU3Ny04MGFlYjEzMDRmNGYsNjM3MzEwNDctYjVhOS00YjA1LWExNGItOGNmNjUwN2VmYzk4LDM5Y2M5ZDc2LTA5NTItNGRlZC05YjM5LWI5N2QxZTQzYjljZiw1MTQxNzAwIiwiIiwiQVVUTyIsMCwwLDAsIiIsImh0dHBzOi8vcmVoYWJwYXNzLnZlcmNlbC5hcHAvaW5kZXguaHRtbCIsInJlaGFicGFzcy1waGFzZTEiLCIiLCIiLCIiLCIiLDAsMiwiIl0/fhir/.well-known/smart-configuration) |
+| FHIR base and discovery | The SDK reads `{iss}/.well-known/smart-configuration` for the authorization and token endpoints. [Exact deployed FHIR base](https://launch.smarthealthit.org/v/r4/sim/WzMsIiIsIiIsIkFVVE8iLDAsMCwwLCIiLCJodHRwczovL3JlaGFicGFzcy52ZXJjZWwuYXBwL2luZGV4Lmh0bWwiLCJyZWhhYnBhc3MtcGhhc2UxIiwiIiwiIiwiIiwiIiwwLDIsIiJd/fhir) · [Discovery document](https://launch.smarthealthit.org/v/r4/sim/WzMsIiIsIiIsIkFVVE8iLDAsMCwwLCIiLCJodHRwczovL3JlaGFicGFzcy52ZXJjZWwuYXBwL2luZGV4Lmh0bWwiLCJyZWhhYnBhc3MtcGhhc2UxIiwiIiwiIiwiIiwiIiwwLDIsIiJd/fhir/.well-known/smart-configuration) |
 | Client ID | `rehabpass-phase1` identifies the public browser client. Access requires the patient's authorization. |
 | Scopes | `launch/patient` requests patient context. `patient/Patient.r` permits the identity read. Each `.rs` scope permits read and search for the named clinical type. Both tested patients granted the requested scopes. A restricted grant can limit section coverage. |
 | Redirect URI | `https://rehabpass.vercel.app/index.html` is the exact HTTPS callback configured for the simulator. |
@@ -56,7 +56,7 @@ After approval, the app reads `GET Patient/{token.patient}` and checks the retur
 launch/patient patient/Patient.r patient/Observation.rs patient/MedicationRequest.rs patient/Condition.rs patient/Procedure.rs patient/AllergyIntolerance.rs patient/Immunization.rs patient/Encounter.rs patient/CarePlan.rs
 ```
 
-[SMART configuration and patient shortlist](src/smart/config.mjs) · [Launch and callback code](src/smart/authorize.mjs)
+The embedded directory passes the selected synthetic ID to RehabPass. The course login and approval still determine access. RehabPass checks that the patient in the token and the authorized Patient read match the directory selection. [Patient directory](src/patient-picker.tsx) · [SMART configuration](src/smart/config.mjs) · [Launch and callback](src/smart/authorize.mjs)
 
 ## Requirement 4 — Accurate and understandable information
 

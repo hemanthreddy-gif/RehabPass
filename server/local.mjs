@@ -76,7 +76,7 @@ export async function start({
     res.writeHead(ok ? 200 : 404, {
       "Content-Security-Policy":
         "default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'" +
-        (path === "/viewer" ? "" : " https://launch.smarthealthit.org") +
+        (path === "/viewer" ? "" : " https://launch.smarthealthit.org; frame-src https://patient-browser.smarthealthit.org") +
         "; img-src 'self' data:; frame-ancestors 'none'; base-uri 'none'; form-action 'none'",
       "Cache-Control": "no-store",
       "Referrer-Policy": "no-referrer",

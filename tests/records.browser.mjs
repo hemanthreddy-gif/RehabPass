@@ -3,7 +3,8 @@ import { mkdir, readFile, readdir, writeFile } from "node:fs/promises";
 import { createHash } from "node:crypto";
 import { createRequire } from "node:module";
 import { chromium } from "playwright-core";
-import { origin as localOrigin, issuerFor, candidates, scope, clientId } from "../src/smart/config.mjs";
+import { origin as localOrigin, issuerFor, scope, clientId } from "../src/smart/config.mjs";
+import { adolfo, alden, choosePatient } from "./sandbox-patients.mjs";
 import { start } from "../server/local.mjs";
 const require = createRequire(import.meta.url);
 const deployed = process.argv.includes("--deployed");
@@ -32,7 +33,6 @@ const labels = [
   "Visits",
   "Timeline",
 ];
-const names = ["Adolfo Marquardt", "Alden Considine"];
 class CheckFailure extends Error {}
 function ensure(value, label) {
   if (!value) throw new CheckFailure(label);
@@ -167,12 +167,44 @@ async function interact(page) {
   await page.locator(".check-row input").nth(1).uncheck();
   ensure((await preview.count()) === 0, "stale preview visible");
 }
-async function login(page, id, decision = "Approve") {
+async function login(page, patient, decision = "Approve") {
   await page.goto(origin + "/launch.html");
-  await page.getByRole("button", { name: "Sign in to your passport" }).click();
-  await page.locator("select").selectOption(id);
+  await choosePatient(page, patient);
   await page.getByRole("button", { name: "Login" }).click();
   await page.getByRole("button", { name: decision, exact: true }).click();
+}
+async function verifyPagedSelection() {
+  const ctx = await browser.newContext();
+  try {
+    const page = await ctx.newPage();
+    await page.goto(origin + "/launch.html");
+    await page.getByRole("button", { name: "Sign in to your passport" }).click();
+    const directory = page.frameLocator('iframe[title="SMART Health IT R4 patient directory"]');
+    const rows = directory.locator("a.patient");
+    await rows.first().waitFor();
+    const firstPageIds = await rows.locator("footer span").filter({ hasText: /^ID:/ }).allTextContents();
+    await directory.getByText("Next", { exact: true }).click();
+    await rows.filter({ hasText: firstPageIds[0] }).waitFor({ state: "detached" });
+    const row = rows.first();
+    const label = (await row.locator("footer span").filter({ hasText: /^ID:/ }).innerText()).trim();
+    assert.ok(!firstPageIds.includes(label));
+    const id = label.replace(/^ID:\s*/, "");
+    assert.match(id, /^[A-Za-z0-9.-]{1,64}$/);
+    await row.locator(".patient-select-zone").click();
+    await directory.getByRole("button", { name: "OK", exact: true }).click();
+    await page.locator(`select option[value="${id}"]:checked`).waitFor({ state: "attached" });
+    await page.getByRole("button", { name: "Login", exact: true }).click();
+    const [read] = await Promise.all([
+      page.waitForResponse(r => r.url() === issuer + "/Patient/" + id),
+      page.getByRole("button", { name: "Approve", exact: true }).click(),
+    ]);
+    assert.equal(read.status(), 200);
+    assert.match(read.request().headers().authorization || "", /^Bearer /i);
+    assert.equal((await read.json()).id, id);
+    console.log("Directory page two: selected identity matched the authorized Patient read.");
+  } finally {
+    await ctx.close();
+  }
 }
 async function checkFailedRequests() {
   const ctx = await browser.newContext(),
@@ -180,8 +212,7 @@ async function checkFailedRequests() {
   try {
     stage = "cancelled standalone sign-in";
     await page.goto(origin + "/launch.html");
-    await page.getByRole("button", { name: "Sign in to your passport" }).click();
-    await page.locator("select").waitFor();
+    await choosePatient(page, adolfo);
     await page.goto(origin + "/launch.html");
     await page.getByRole("button", { name: "Sign in to your passport" }).waitFor();
     ensure(await page.evaluate(() => sessionStorage.length === 0), "abandoned launch retained state");
@@ -189,7 +220,7 @@ async function checkFailedRequests() {
     let exchanged=false;
     const observeToken=req=>{if(req.method()==="POST"&&new URL(req.url()).pathname.endsWith("/auth/token"))exchanged=true};
     page.on("request",observeToken);
-    await login(page, candidates[2], "Deny");
+    await login(page, adolfo, "Deny");
     await page.waitForLoadState("domcontentloaded");
     const denialSurface=new URL(page.url()).origin;
     console.log("Denial destination",denialSurface===origin?"local app":"sandbox", "token exchange",exchanged);
@@ -219,7 +250,7 @@ async function checkFailedRequests() {
       carePlan = issuer + "/CarePlan?**";
     await page.route(allergy, denied);
     await page.route(carePlan, denied);
-    await login(page, candidates[2]);
+    await login(page, adolfo);
     await page
       .getByText("AllergyIntolerance · denied", { exact: true })
       .waitFor({ timeout: 180000 });
@@ -270,7 +301,7 @@ async function checkFailedRequests() {
     stage = "expired authorization";
     await page.unroute(carePlan);
     await page.route(carePlan, route => route.fulfill({ status: 401, contentType: "application/json", body: "{}" }));
-    await login(page, candidates[3]);
+    await login(page, alden);
     await page.getByText("Your session expired. Sign in again.", { exact: true }).waitFor();
     await page.getByRole("button", { name: "Sign in to your passport" }).waitFor();
     ensure(await page.evaluate(() => sessionStorage.length === 0 &&
@@ -293,9 +324,11 @@ try {
     channel: "chrome",
     args: server ? ["--ignore-certificate-errors-spki-list=" + server.spki] : [],
   });
-  for (const [i, name] of names.entries()) {
-    const id = candidates[i + 2],
-      ctx = await browser.newContext();
+  stage = "browse beyond the initial directory page";
+  await verifyPagedSelection();
+  report.pagedSelectionVerified = true;
+  for (const [i, { name, id }] of [adolfo, alden].entries()) {
+    const ctx = await browser.newContext();
     try {
       const page = await ctx.newPage();
       page.setDefaultTimeout(30000);
@@ -333,9 +366,12 @@ try {
           exchange.patient = res.status();
       });
       stage = name + " launch";
-      const grantedScope = page.waitForResponse(res => res.url() === issuer.replace(/\/fhir$/, "/auth/token") && res.request().method() === "POST")
-        .then(async res => (await res.json()).scope || "not reported");
-      await login(page, id);
+      const [tokenResponse] = await Promise.all([
+        page.waitForResponse(res => res.url() === issuer.replace(/\/fhir$/, "/auth/token") &&
+          res.request().method() === "POST", { timeout: 90000 }),
+        login(page, { name, id }),
+      ]);
+      const grantedScope = (await tokenResponse.json()).scope || "not reported";
       stage = name + " inventory";
       await page
         .getByRole("heading", { name, exact: true })
@@ -366,7 +402,7 @@ try {
         name,
         id,
         exchange,
-        grantedScope: await grantedScope,
+        grantedScope,
         dataCounts,
         viewports: {},
         accessibility: [],

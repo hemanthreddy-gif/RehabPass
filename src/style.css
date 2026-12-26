@@ -645,6 +645,18 @@ dialog {
 dialog::backdrop {
   background: #132c25a3;
 }
+.patient-picker {
+  width: min(64rem, 96vw);
+  max-width: 96vw;
+  padding: 1rem;
+}
+.patient-picker p { margin: .5rem 0; }
+.patient-picker iframe {
+  display: block;
+  width: 100%;
+  height: min(65dvh, 40rem);
+  border: 1px solid #cbd5d1;
+}
 .dialog-head {
   display: flex;
   align-items: center;

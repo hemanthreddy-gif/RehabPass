@@ -9,7 +9,8 @@ import jsQR from "jsqr";
 import { cameraScan } from "./camera-scan.mjs";
 import { base64url, compactDecrypt } from "jose";
 import { start } from "../server/local.mjs";
-import { origin as localOrigin, issuerFor, candidates } from "../src/smart/config.mjs";
+import { origin as localOrigin, issuerFor } from "../src/smart/config.mjs";
+import { adolfo, alden, choosePatient } from "./sandbox-patients.mjs";
 
 const folder = await mkdtemp(join(tmpdir(), "rehabpass-sharing-"));
 let offset = 0,
@@ -106,7 +107,7 @@ async function reserve(page, s) {
 }
 const fileStatus = (page, url) =>
   page.evaluate(async (u) => (await fetch(u)).status, url);
-async function checkPatient(id, name) {
+async function checkPatient({ id, name }) {
   const senderContext = await browser.newContext({
       permissions: ["clipboard-read", "clipboard-write"],
     }),
@@ -123,23 +124,16 @@ async function checkPatient(id, name) {
       wire.push(r.url());
     });
     stage = name + " standalone launch";
-    const token = sender.waitForResponse(
+    await sender.goto(origin + "/launch.html");
+    await choosePatient(sender, { id, name });
+    await sender.getByRole("button", { name: "Login", exact: true }).click();
+    const [t, pat] = await Promise.all([sender.waitForResponse(
       (r) =>
         r.url() === issuer.replace(/\/fhir$/, "/auth/token") &&
         r.request().method() === "POST",
-    );
-    const patient = sender.waitForResponse(
+    ), sender.waitForResponse(
       (r) => r.url() === issuer + "/Patient/" + id,
-    );
-    await sender.goto(origin + "/launch.html");
-    await sender
-      .getByRole("button", { name: "Sign in to your passport" })
-      .click();
-    await sender.locator("select").selectOption(id);
-    await sender.getByRole("button", { name: "Login", exact: true }).click();
-    await sender.getByRole("button", { name: "Approve", exact: true }).click();
-    const t = await token,
-      pat = await patient;
+    ), sender.getByRole("button", { name: "Approve", exact: true }).click()]);
     check(
       t.status() === 200 &&
         new URLSearchParams(t.request().postData()).has("code_verifier") &&
@@ -440,11 +434,11 @@ try {
     args: server ? ["--ignore-certificate-errors-spki-list=" + server.spki] : [],
   });
   if (deployed) {
-    const runs = await Promise.allSettled([checkPatient(candidates[2], "Adolfo Marquardt"), checkPatient(candidates[3], "Alden Considine")]);
+    const runs = await Promise.allSettled([checkPatient(adolfo), checkPatient(alden)]);
     for (const run of runs) if (run.status === "rejected") throw run.reason;
   } else {
-    await checkPatient(candidates[2], "Adolfo Marquardt");
-    await checkPatient(candidates[3], "Alden Considine");
+    await checkPatient(adolfo);
+    await checkPatient(alden);
   }
   report.finished = new Date().toISOString();
   report.builtFiles={};
