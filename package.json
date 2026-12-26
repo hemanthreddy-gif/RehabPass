@@ -4,23 +4,17 @@
   "engines": { "node": "24.x" },
   "type": "module",
   "scripts": {
-    "start": "npm run build && node phase2/server.mjs",
-    "verify": "node phase1/verify.mjs",
-    "start:phase1": "node phase1/server.mjs",
+    "start": "npm run build && node server/local.mjs",
     "build": "tsc --noEmit && vite build",
-    "test": "node --experimental-strip-types --test phase2/records.test.mjs phase3/store.test.mjs phase4/private-store.test.mjs",
-    "verify:phase2": "npm run build && node phase2/verify.mjs",
-    "verify:phase3": "npm run build && node phase3/verify.mjs"
+    "test": "node --experimental-strip-types --test tests/*.test.mjs",
+    "verify:records": "npm run build && node tests/records.browser.mjs",
+    "verify:sharing": "npm run build && node tests/sharing.browser.mjs"
   },
   "dependencies": {
     "@vercel/blob": "3.0.1",
-    "esbuild": "0.28.2",
     "fhirclient": "3.0.2",
     "jose": "6.3.1",
-    "jsqr": "1.4.0",
     "lucide-react": "1.96.0",
-    "playwright-core": "1.66.1",
-    "pngjs": "7.0.0",
     "qrcode": "1.5.4",
     "react": "19.3.1",
     "react-dom": "19.3.1",
@@ -31,6 +25,9 @@
     "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
     "axe-core": "4.14.1",
+    "jsqr": "1.4.0",
+    "playwright-core": "1.66.1",
+    "pngjs": "7.0.0",
     "typescript": "7.1.2",
     "vite": "8.4.6"
   }

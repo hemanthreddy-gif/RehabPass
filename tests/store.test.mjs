@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { mkdtemp, rm } from "node:fs/promises";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
-import { shareStore } from "./store.mjs";
+import { shareStore } from "../server/store.mjs";
 import { CompactEncrypt } from "jose";
 const base = "https://example.invalid";
 test("restart retains shares, remaining attempts, outstanding tickets and revocation", async () => {

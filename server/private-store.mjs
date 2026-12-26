@@ -2,7 +2,7 @@ import { get, head, put, del, BlobNotFoundError, BlobPreconditionFailedError } f
 import { mkdtemp, readFile, writeFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { shareStore } from "../phase3/store.mjs";
+import { shareStore } from "./store.mjs";
 
 // Each private object contains the same encrypted-share state used by the desktop
 // service. The first byte selects one of 256 slots. The full random ID is checked by SQLite.

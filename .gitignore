@@ -2,6 +2,8 @@ node_modules/
 .env*
 !.env.example
 dist/
+test-results/
+local-notes/
 .rehabpass-data/
 .vercel/
 *.sqlite*

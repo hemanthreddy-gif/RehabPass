@@ -15,8 +15,8 @@ import {
   LogOut,
   ShieldCheck,
 } from "lucide-react";
-import { authorize, completeLaunch, search } from "../phase1/smart.mjs";
-import { kinds } from "../phase1/config.mjs";
+import { authorize, completeLaunch, search } from "./smart/authorize.mjs";
+import { kinds } from "./smart/config.mjs";
 import {
   age,
   confirmed,

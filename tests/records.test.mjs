@@ -8,8 +8,8 @@ import {
   ordered,
   previousReading,
 } from "../src/records.ts";
-import { search } from "../phase1/search.mjs";
-import { issuer } from "../phase1/config.mjs";
+import { search } from "../src/smart/search.mjs";
+import { issuer } from "../src/smart/config.mjs";
 
 // Isolated contract examples. Only the test runner imports this file.
 const coding = (code, display) => ({

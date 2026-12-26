@@ -1,10 +1,10 @@
 import assert from "node:assert/strict";
-import { readFile, readdir, writeFile } from "node:fs/promises";
+import { mkdir, readFile, readdir, writeFile } from "node:fs/promises";
 import { createHash } from "node:crypto";
 import { createRequire } from "node:module";
 import { chromium } from "playwright-core";
-import { origin as localOrigin, issuerFor, candidates, scope, clientId } from "../phase1/config.mjs";
-import { start } from "./server.mjs";
+import { origin as localOrigin, issuerFor, candidates, scope, clientId } from "../src/smart/config.mjs";
+import { start } from "../server/local.mjs";
 const require = createRequire(import.meta.url);
 const deployed = process.argv.includes("--deployed");
 const origin = deployed ? "https://rehabpass.vercel.app" : localOrigin;
@@ -458,8 +458,9 @@ try {
     report.builtFiles[file]=createHash("sha256").update(bytes).digest("hex");
   }
   report.completed = new Date().toISOString();
+  await mkdir("test-results", { recursive: true });
   await writeFile(
-    deployed ? "phase4/deployed-records.json" : "phase2/evidence.json",
+    deployed ? "test-results/deployed-records.json" : "test-results/local-records.json",
     JSON.stringify(report, null, 2) + "\n",
   );
   ensure(
@@ -473,7 +474,7 @@ try {
     e instanceof CheckFailure ? e.message : e.name,
     "lines",
     Array.from(
-      String(e.stack).matchAll(/verify\.mjs:(\d+)/g),
+      String(e.stack).matchAll(/records\.browser\.mjs:(\d+)/g),
       (m) => m[1],
     ).join(", "),
   );

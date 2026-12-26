@@ -1,4 +1,4 @@
-import { writeFile, mkdtemp, rm, readFile, readdir } from "node:fs/promises";
+import { mkdir, writeFile, mkdtemp, rm, readFile, readdir } from "node:fs/promises";
 import { setTimeout as delay } from "node:timers/promises";
 import { createHash } from "node:crypto";
 import { tmpdir } from "node:os";
@@ -8,10 +8,10 @@ import { PNG } from "pngjs";
 import jsQR from "jsqr";
 import { cameraScan } from "./camera-scan.mjs";
 import { base64url, compactDecrypt } from "jose";
-import { start } from "../phase2/server.mjs";
-import { origin as localOrigin, issuerFor, candidates } from "../phase1/config.mjs";
+import { start } from "../server/local.mjs";
+import { origin as localOrigin, issuerFor, candidates } from "../src/smart/config.mjs";
 
-const folder = await mkdtemp(join(tmpdir(), "rehabpass-phase3-"));
+const folder = await mkdtemp(join(tmpdir(), "rehabpass-sharing-"));
 let offset = 0,
   browser,
   stage = "local service";
@@ -456,8 +456,9 @@ try {
     }
     report.builtFiles[path]=createHash("sha256").update(bytes).digest("hex");
   }
+  await mkdir("test-results", { recursive: true });
   await writeFile(
-    deployed ? "phase4/deployed-sharing.json" : "phase3/evidence.json",
+    deployed ? "test-results/deployed-sharing.json" : "test-results/local-sharing.json",
     JSON.stringify(report, null, 2) + "\n",
   );
 } catch (e) {
@@ -467,7 +468,7 @@ try {
     e instanceof Failed ? e.message : e.name,
     "line",
     String(e.stack)
-      .match(/verify\.mjs:(\d+)/g)
+      .match(/sharing\.browser\.mjs:(\d+)/g)
       ?.slice(0, 3),
   );
   process.exitCode = 1;

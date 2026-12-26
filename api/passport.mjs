@@ -1,5 +1,5 @@
-import { shareRoute } from "../phase3/routes.mjs";
-import { privateStore } from "../phase4/private-store.mjs";
+import { shareRoute } from "../server/routes.mjs";
+import { privateStore } from "../server/private-store.mjs";
 
 const origin = "https://rehabpass.vercel.app";
 const store = privateStore();

@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { BlobNotFoundError, BlobPreconditionFailedError } from "@vercel/blob";
 import { CompactEncrypt } from "jose";
-import { privateStore } from "./private-store.mjs";
+import { privateStore } from "../server/private-store.mjs";
 
 // Exercise simultaneous function instances against one versioned private object.
 function versionedStorage() {

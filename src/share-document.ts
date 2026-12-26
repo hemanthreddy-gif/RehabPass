@@ -1,5 +1,5 @@
 import type * as F from "fhir/r4";
-import { issuer } from "../phase1/config.mjs";
+import { issuer } from "./smart/config.mjs";
 import { mapRecord, type Clinical, type Kind, type Field } from "./records";
 import type { Notes } from "./components";
 import type { Answer } from "./passport";

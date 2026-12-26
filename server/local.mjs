@@ -1,12 +1,12 @@
 import https from "node:https";
 import { createHash, X509Certificate } from "node:crypto";
 import { readFile, readdir, mkdir } from "node:fs/promises";
-import { shareStore } from "../phase3/store.mjs";
-import { shareRoute } from "../phase3/routes.mjs";
+import { shareStore } from "./store.mjs";
+import { shareRoute } from "./routes.mjs";
 import { fileURLToPath } from "node:url";
 import { pathToFileURL } from "node:url";
 import selfsigned from "selfsigned";
-import { origin } from "../phase1/config.mjs";
+import { origin } from "../src/smart/config.mjs";
 
 export async function start({
   now = Date.now,
