@@ -1,0 +1,10 @@
+node_modules/
+.env*
+!.env.example
+dist/
+.rehabpass-data/
+.vercel/
+*.sqlite*
+*.pem
+*.key
+*.y4m

@@ -1,0 +1,147 @@
+{
+  "started": "2026-12-26T00:43:08.895Z",
+  "target": "https://127.0.0.1:47231",
+  "patients": [
+    {
+      "name": "Adolfo Marquardt",
+      "id": "63731047-b5a9-4b05-a14b-8cf6507efc98",
+      "exchange": {
+        "pkce": true,
+        "codeVerifier": true,
+        "token": 200,
+        "patientBearer": true,
+        "patient": 200
+      },
+      "dataCounts": {
+        "Observation": 106,
+        "MedicationRequest": 7,
+        "Condition": 7,
+        "Procedure": 24,
+        "AllergyIntolerance": 1,
+        "Immunization": 13,
+        "Encounter": 22,
+        "CarePlan": 5
+      },
+      "viewports": {
+        "390": [
+          "Overview",
+          "Vital signs",
+          "Lab results",
+          "Medication review",
+          "Conditions & procedures",
+          "Allergies",
+          "Immunizations",
+          "Visits",
+          "Timeline",
+          "My rehab",
+          "Digital passport"
+        ],
+        "1440": [
+          "Overview",
+          "Vital signs",
+          "Lab results",
+          "Medication review",
+          "Conditions & procedures",
+          "Allergies",
+          "Immunizations",
+          "Visits",
+          "Timeline",
+          "My rehab",
+          "Digital passport"
+        ]
+      },
+      "accessibility": [],
+      "datedComparison": "Blood pressure\n123 / 84.2 mmHg\n9 Jun 2020 · 2391 days ago\nPrevious · 126 / 76.5 mmHg · 4 Jun 2019",
+      "mobilityPrompt": "No matching mobility assessment was identified. How do you currently walk?",
+      "interactions": [
+        "chart and exact-value table",
+        "empty search",
+        "dated medication self-report",
+        "visit detail keyboard return",
+        "timeline type and date filters",
+        "declined intake response",
+        "opt-in selection and invalidated preview",
+        "sign-out"
+      ]
+    },
+    {
+      "name": "Alden Considine",
+      "id": "39cc9d76-0952-4ded-9b39-b97d1e43b9cf",
+      "exchange": {
+        "pkce": true,
+        "codeVerifier": true,
+        "token": 200,
+        "patientBearer": true,
+        "patient": 200
+      },
+      "dataCounts": {
+        "Observation": 185,
+        "MedicationRequest": 2,
+        "Condition": 8,
+        "Procedure": 8,
+        "AllergyIntolerance": 2,
+        "Immunization": 13,
+        "Encounter": 21,
+        "CarePlan": 3
+      },
+      "viewports": {
+        "390": [
+          "Overview",
+          "Vital signs",
+          "Lab results",
+          "Medication review",
+          "Conditions & procedures",
+          "Allergies",
+          "Immunizations",
+          "Visits",
+          "Timeline",
+          "My rehab",
+          "Digital passport"
+        ],
+        "1440": [
+          "Overview",
+          "Vital signs",
+          "Lab results",
+          "Medication review",
+          "Conditions & procedures",
+          "Allergies",
+          "Immunizations",
+          "Visits",
+          "Timeline",
+          "My rehab",
+          "Digital passport"
+        ]
+      },
+      "accessibility": [],
+      "datedComparison": "Blood pressure\n115 / 84.5 mmHg\n23 Jul 2020 · 2347 days ago\nPrevious · 132 / 86.3 mmHg · 18 Jul 2019",
+      "mobilityPrompt": "No matching mobility assessment was identified. How do you currently walk?",
+      "interactions": [
+        "chart and exact-value table",
+        "empty search",
+        "dated medication self-report",
+        "visit detail keyboard return",
+        "timeline type and date filters",
+        "declined intake response",
+        "opt-in selection and invalidated preview",
+        "sign-out"
+      ]
+    }
+  ],
+  "builtFiles": {
+    "index.html": "bc272bf243aa9e24f5747fa0d53fc7843075db97f91d4af81e6ad4113c5f2d71",
+    "assets/app-DSRXMJAr.js": "4f3e103266dce45ea96cb33c454e1052166c2b7e5770ebac1c47d5b2139c70b4",
+    "assets/style-BZHrl8mh.js": "3eef58bda13518453907bbb8bb6a2701a5ee5fd065a2dab2ea72dc31337c8e9f",
+    "assets/style-CQtrVxJe.css": "bd96ab66af609e1b7d91346bb448686ae0a531c660bc02aa9a576e1e3b2eea24",
+    "assets/viewer-DjLfL359.js": "3e6abf4a1a4f8a41d87102ff5922e42df7c043c2a2f6409ed5d78fdf2047b172"
+  },
+  "failureChecks": [
+    "Abandoned login cleared pending SMART state on return",
+    "HTTP 401 during authorized search ended session and cleared patient view",
+    "Deny selected, no code exchange; signed-out entry clears state",
+    "HTTP 403 shown as denied",
+    "denied entries unavailable to preview",
+    "live retry recovered allergy rows",
+    "sign-out with pending request cleared record"
+  ],
+  "completed": "2026-12-26T00:44:21.327Z"
+}

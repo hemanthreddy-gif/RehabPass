@@ -1,0 +1,367 @@
+{
+  "started": "2026-12-25T05:33:42.348Z",
+  "issuer": "https://launch.smarthealthit.org/v/r4/sim/WzMsIjRkNTg0NjVjLTQ3MDMtNGMzNi1hYjhmLTJmOTM1ZGM0YmVlNywyYTg5ZWU0MC02MDZmLTRkZjItOWU3Ny04MGFlYjEzMDRmNGYsNjM3MzEwNDctYjVhOS00YjA1LWExNGItOGNmNjUwN2VmYzk4LDM5Y2M5ZDc2LTA5NTItNGRlZC05YjM5LWI5N2QxZTQzYjljZiw1MTQxNzAwIiwiIiwiQVVUTyIsMCwwLDAsIiIsImh0dHBzOi8vMTI3LjAuMC4xOjQ3MjMxL2luZGV4Lmh0bWwiLCJyZWhhYnBhc3MtcGhhc2UxIiwiIiwiIiwiIiwiIiwwLDIsIiJd/fhir",
+  "clientId": "rehabpass-phase1",
+  "redirectUri": "https://127.0.0.1:47231/index.html",
+  "requestedScope": "launch/patient patient/Patient.r patient/Observation.rs patient/MedicationRequest.rs patient/Condition.rs patient/Procedure.rs patient/AllergyIntolerance.rs patient/Immunization.rs patient/Encounter.rs patient/CarePlan.rs",
+  "patients": [
+    {
+      "id": "4d58465c-4703-4c36-ab8f-2f935dc4bee7",
+      "name": "Lakendra Roberts",
+      "scope": "launch/patient patient/Patient.r patient/Observation.rs patient/MedicationRequest.rs patient/Condition.rs patient/Procedure.rs patient/AllergyIntolerance.rs patient/Immunization.rs patient/Encounter.rs patient/CarePlan.rs",
+      "authEndpoint": "https://launch.smarthealthit.org/v/r4/sim/WzMsIjRkNTg0NjVjLTQ3MDMtNGMzNi1hYjhmLTJmOTM1ZGM0YmVlNywyYTg5ZWU0MC02MDZmLTRkZjItOWU3Ny04MGFlYjEzMDRmNGYsNjM3MzEwNDctYjVhOS00YjA1LWExNGItOGNmNjUwN2VmYzk4LDM5Y2M5ZDc2LTA5NTItNGRlZC05YjM5LWI5N2QxZTQzYjljZiw1MTQxNzAwIiwiIiwiQVVUTyIsMCwwLDAsIiIsImh0dHBzOi8vMTI3LjAuMC4xOjQ3MjMxL2luZGV4Lmh0bWwiLCJyZWhhYnBhc3MtcGhhc2UxIiwiIiwiIiwiIiwiIiwwLDIsIiJd/auth/authorize",
+      "tokenEndpoint": "https://launch.smarthealthit.org/v/r4/sim/WzMsIjRkNTg0NjVjLTQ3MDMtNGMzNi1hYjhmLTJmOTM1ZGM0YmVlNywyYTg5ZWU0MC02MDZmLTRkZjItOWU3Ny04MGFlYjEzMDRmNGYsNjM3MzEwNDctYjVhOS00YjA1LWExNGItOGNmNjUwN2VmYzk4LDM5Y2M5ZDc2LTA5NTItNGRlZC05YjM5LWI5N2QxZTQzYjljZiw1MTQxNzAwIiwiIiwiQVVUTyIsMCwwLDAsIiIsImh0dHBzOi8vMTI3LjAuMC4xOjQ3MjMxL2luZGV4Lmh0bWwiLCJyZWhhYnBhc3MtcGhhc2UxIiwiIiwiIiwiIiwiIiwwLDIsIiJd/auth/token",
+      "inventory": {
+        "Patient": {
+          "state": "complete",
+          "count": 1
+        },
+        "Observation": {
+          "state": "complete",
+          "count": 1073,
+          "pages": 5,
+          "excluded": 0,
+          "duplicates": 0
+        },
+        "MedicationRequest": {
+          "state": "complete",
+          "count": 7,
+          "pages": 1,
+          "excluded": 0,
+          "duplicates": 0
+        },
+        "Condition": {
+          "state": "complete",
+          "count": 17,
+          "pages": 1,
+          "excluded": 0,
+          "duplicates": 0
+        },
+        "Procedure": {
+          "state": "complete",
+          "count": 24,
+          "pages": 1,
+          "excluded": 0,
+          "duplicates": 0
+        },
+        "AllergyIntolerance": {
+          "state": "complete",
+          "count": 0,
+          "pages": 1,
+          "excluded": 0,
+          "duplicates": 0
+        },
+        "Immunization": {
+          "state": "complete",
+          "count": 13,
+          "pages": 1,
+          "excluded": 0,
+          "duplicates": 0
+        },
+        "Encounter": {
+          "state": "complete",
+          "count": 136,
+          "pages": 1,
+          "excluded": 0,
+          "duplicates": 0
+        },
+        "CarePlan": {
+          "state": "complete",
+          "count": 7,
+          "pages": 1,
+          "excluded": 0,
+          "duplicates": 0
+        }
+      },
+      "observations": {
+        "vitalSigns": 251,
+        "laboratory": 772
+      },
+      "exchange": {
+        "discoveryHTTP": 200,
+        "s256": true,
+        "callback": true,
+        "codeExchange": true,
+        "tokenHTTP": 200,
+        "bearerReadAfterExchange": true,
+        "patientHTTP": 200
+      }
+    },
+    {
+      "id": "2a89ee40-606f-4df2-9e77-80aeb1304f4f",
+      "name": "Bret Abdul Hayes",
+      "scope": "launch/patient patient/Patient.r patient/Observation.rs patient/MedicationRequest.rs patient/Condition.rs patient/Procedure.rs patient/AllergyIntolerance.rs patient/Immunization.rs patient/Encounter.rs patient/CarePlan.rs",
+      "authEndpoint": "https://launch.smarthealthit.org/v/r4/sim/WzMsIjRkNTg0NjVjLTQ3MDMtNGMzNi1hYjhmLTJmOTM1ZGM0YmVlNywyYTg5ZWU0MC02MDZmLTRkZjItOWU3Ny04MGFlYjEzMDRmNGYsNjM3MzEwNDctYjVhOS00YjA1LWExNGItOGNmNjUwN2VmYzk4LDM5Y2M5ZDc2LTA5NTItNGRlZC05YjM5LWI5N2QxZTQzYjljZiw1MTQxNzAwIiwiIiwiQVVUTyIsMCwwLDAsIiIsImh0dHBzOi8vMTI3LjAuMC4xOjQ3MjMxL2luZGV4Lmh0bWwiLCJyZWhhYnBhc3MtcGhhc2UxIiwiIiwiIiwiIiwiIiwwLDIsIiJd/auth/authorize",
+      "tokenEndpoint": "https://launch.smarthealthit.org/v/r4/sim/WzMsIjRkNTg0NjVjLTQ3MDMtNGMzNi1hYjhmLTJmOTM1ZGM0YmVlNywyYTg5ZWU0MC02MDZmLTRkZjItOWU3Ny04MGFlYjEzMDRmNGYsNjM3MzEwNDctYjVhOS00YjA1LWExNGItOGNmNjUwN2VmYzk4LDM5Y2M5ZDc2LTA5NTItNGRlZC05YjM5LWI5N2QxZTQzYjljZiw1MTQxNzAwIiwiIiwiQVVUTyIsMCwwLDAsIiIsImh0dHBzOi8vMTI3LjAuMC4xOjQ3MjMxL2luZGV4Lmh0bWwiLCJyZWhhYnBhc3MtcGhhc2UxIiwiIiwiIiwiIiwiIiwwLDIsIiJd/auth/token",
+      "inventory": {
+        "Patient": {
+          "state": "complete",
+          "count": 1
+        },
+        "Observation": {
+          "state": "complete",
+          "count": 173,
+          "pages": 1,
+          "excluded": 0,
+          "duplicates": 0
+        },
+        "MedicationRequest": {
+          "state": "complete",
+          "count": 48,
+          "pages": 1,
+          "excluded": 0,
+          "duplicates": 0
+        },
+        "Condition": {
+          "state": "complete",
+          "count": 43,
+          "pages": 1,
+          "excluded": 0,
+          "duplicates": 0
+        },
+        "Procedure": {
+          "state": "complete",
+          "count": 112,
+          "pages": 1,
+          "excluded": 0,
+          "duplicates": 0
+        },
+        "AllergyIntolerance": {
+          "state": "complete",
+          "count": 0,
+          "pages": 1,
+          "excluded": 0,
+          "duplicates": 0
+        },
+        "Immunization": {
+          "state": "complete",
+          "count": 12,
+          "pages": 1,
+          "excluded": 0,
+          "duplicates": 0
+        },
+        "Encounter": {
+          "state": "complete",
+          "count": 39,
+          "pages": 1,
+          "excluded": 0,
+          "duplicates": 0
+        },
+        "CarePlan": {
+          "state": "complete",
+          "count": 3,
+          "pages": 1,
+          "excluded": 0,
+          "duplicates": 0
+        }
+      },
+      "observations": {
+        "vitalSigns": 65,
+        "laboratory": 67
+      },
+      "exchange": {
+        "discoveryHTTP": 200,
+        "s256": true,
+        "callback": true,
+        "codeExchange": true,
+        "tokenHTTP": 200,
+        "bearerReadAfterExchange": true,
+        "patientHTTP": 200
+      }
+    },
+    {
+      "id": "63731047-b5a9-4b05-a14b-8cf6507efc98",
+      "name": "Adolfo Marquardt",
+      "scope": "launch/patient patient/Patient.r patient/Observation.rs patient/MedicationRequest.rs patient/Condition.rs patient/Procedure.rs patient/AllergyIntolerance.rs patient/Immunization.rs patient/Encounter.rs patient/CarePlan.rs",
+      "authEndpoint": "https://launch.smarthealthit.org/v/r4/sim/WzMsIjRkNTg0NjVjLTQ3MDMtNGMzNi1hYjhmLTJmOTM1ZGM0YmVlNywyYTg5ZWU0MC02MDZmLTRkZjItOWU3Ny04MGFlYjEzMDRmNGYsNjM3MzEwNDctYjVhOS00YjA1LWExNGItOGNmNjUwN2VmYzk4LDM5Y2M5ZDc2LTA5NTItNGRlZC05YjM5LWI5N2QxZTQzYjljZiw1MTQxNzAwIiwiIiwiQVVUTyIsMCwwLDAsIiIsImh0dHBzOi8vMTI3LjAuMC4xOjQ3MjMxL2luZGV4Lmh0bWwiLCJyZWhhYnBhc3MtcGhhc2UxIiwiIiwiIiwiIiwiIiwwLDIsIiJd/auth/authorize",
+      "tokenEndpoint": "https://launch.smarthealthit.org/v/r4/sim/WzMsIjRkNTg0NjVjLTQ3MDMtNGMzNi1hYjhmLTJmOTM1ZGM0YmVlNywyYTg5ZWU0MC02MDZmLTRkZjItOWU3Ny04MGFlYjEzMDRmNGYsNjM3MzEwNDctYjVhOS00YjA1LWExNGItOGNmNjUwN2VmYzk4LDM5Y2M5ZDc2LTA5NTItNGRlZC05YjM5LWI5N2QxZTQzYjljZiw1MTQxNzAwIiwiIiwiQVVUTyIsMCwwLDAsIiIsImh0dHBzOi8vMTI3LjAuMC4xOjQ3MjMxL2luZGV4Lmh0bWwiLCJyZWhhYnBhc3MtcGhhc2UxIiwiIiwiIiwiIiwiIiwwLDIsIiJd/auth/token",
+      "inventory": {
+        "Patient": {
+          "state": "complete",
+          "count": 1
+        },
+        "Observation": {
+          "state": "complete",
+          "count": 106,
+          "pages": 1,
+          "excluded": 0,
+          "duplicates": 0
+        },
+        "MedicationRequest": {
+          "state": "complete",
+          "count": 7,
+          "pages": 1,
+          "excluded": 0,
+          "duplicates": 0
+        },
+        "Condition": {
+          "state": "complete",
+          "count": 7,
+          "pages": 1,
+          "excluded": 0,
+          "duplicates": 0
+        },
+        "Procedure": {
+          "state": "complete",
+          "count": 24,
+          "pages": 1,
+          "excluded": 0,
+          "duplicates": 0
+        },
+        "AllergyIntolerance": {
+          "state": "complete",
+          "count": 1,
+          "pages": 1,
+          "excluded": 0,
+          "duplicates": 0
+        },
+        "Immunization": {
+          "state": "complete",
+          "count": 13,
+          "pages": 1,
+          "excluded": 0,
+          "duplicates": 0
+        },
+        "Encounter": {
+          "state": "complete",
+          "count": 22,
+          "pages": 1,
+          "excluded": 0,
+          "duplicates": 0
+        },
+        "CarePlan": {
+          "state": "complete",
+          "count": 5,
+          "pages": 1,
+          "excluded": 0,
+          "duplicates": 0
+        }
+      },
+      "observations": {
+        "vitalSigns": 50,
+        "laboratory": 35
+      },
+      "exchange": {
+        "discoveryHTTP": 200,
+        "s256": true,
+        "callback": true,
+        "codeExchange": true,
+        "tokenHTTP": 200,
+        "bearerReadAfterExchange": true,
+        "patientHTTP": 200
+      }
+    },
+    {
+      "id": "39cc9d76-0952-4ded-9b39-b97d1e43b9cf",
+      "name": "Alden Considine",
+      "scope": "launch/patient patient/Patient.r patient/Observation.rs patient/MedicationRequest.rs patient/Condition.rs patient/Procedure.rs patient/AllergyIntolerance.rs patient/Immunization.rs patient/Encounter.rs patient/CarePlan.rs",
+      "authEndpoint": "https://launch.smarthealthit.org/v/r4/sim/WzMsIjRkNTg0NjVjLTQ3MDMtNGMzNi1hYjhmLTJmOTM1ZGM0YmVlNywyYTg5ZWU0MC02MDZmLTRkZjItOWU3Ny04MGFlYjEzMDRmNGYsNjM3MzEwNDctYjVhOS00YjA1LWExNGItOGNmNjUwN2VmYzk4LDM5Y2M5ZDc2LTA5NTItNGRlZC05YjM5LWI5N2QxZTQzYjljZiw1MTQxNzAwIiwiIiwiQVVUTyIsMCwwLDAsIiIsImh0dHBzOi8vMTI3LjAuMC4xOjQ3MjMxL2luZGV4Lmh0bWwiLCJyZWhhYnBhc3MtcGhhc2UxIiwiIiwiIiwiIiwiIiwwLDIsIiJd/auth/authorize",
+      "tokenEndpoint": "https://launch.smarthealthit.org/v/r4/sim/WzMsIjRkNTg0NjVjLTQ3MDMtNGMzNi1hYjhmLTJmOTM1ZGM0YmVlNywyYTg5ZWU0MC02MDZmLTRkZjItOWU3Ny04MGFlYjEzMDRmNGYsNjM3MzEwNDctYjVhOS00YjA1LWExNGItOGNmNjUwN2VmYzk4LDM5Y2M5ZDc2LTA5NTItNGRlZC05YjM5LWI5N2QxZTQzYjljZiw1MTQxNzAwIiwiIiwiQVVUTyIsMCwwLDAsIiIsImh0dHBzOi8vMTI3LjAuMC4xOjQ3MjMxL2luZGV4Lmh0bWwiLCJyZWhhYnBhc3MtcGhhc2UxIiwiIiwiIiwiIiwiIiwwLDIsIiJd/auth/token",
+      "inventory": {
+        "Patient": {
+          "state": "complete",
+          "count": 1
+        },
+        "Observation": {
+          "state": "complete",
+          "count": 185,
+          "pages": 1,
+          "excluded": 0,
+          "duplicates": 0
+        },
+        "MedicationRequest": {
+          "state": "complete",
+          "count": 2,
+          "pages": 1,
+          "excluded": 0,
+          "duplicates": 0
+        },
+        "Condition": {
+          "state": "complete",
+          "count": 8,
+          "pages": 1,
+          "excluded": 0,
+          "duplicates": 0
+        },
+        "Procedure": {
+          "state": "complete",
+          "count": 8,
+          "pages": 1,
+          "excluded": 0,
+          "duplicates": 0
+        },
+        "AllergyIntolerance": {
+          "state": "complete",
+          "count": 2,
+          "pages": 1,
+          "excluded": 0,
+          "duplicates": 0
+        },
+        "Immunization": {
+          "state": "complete",
+          "count": 13,
+          "pages": 1,
+          "excluded": 0,
+          "duplicates": 0
+        },
+        "Encounter": {
+          "state": "complete",
+          "count": 21,
+          "pages": 1,
+          "excluded": 0,
+          "duplicates": 0
+        },
+        "CarePlan": {
+          "state": "complete",
+          "count": 3,
+          "pages": 1,
+          "excluded": 0,
+          "duplicates": 0
+        }
+      },
+      "observations": {
+        "vitalSigns": 51,
+        "laboratory": 124
+      },
+      "exchange": {
+        "discoveryHTTP": 200,
+        "s256": true,
+        "callback": true,
+        "codeExchange": true,
+        "tokenHTTP": 200,
+        "bearerReadAfterExchange": true,
+        "patientHTTP": 200
+      }
+    },
+    {
+      "id": "5141700",
+      "state": "not offered by simulator patient login",
+      "offered": [
+        "2a89ee40-606f-4df2-9e77-80aeb1304f4f",
+        "63731047-b5a9-4b05-a14b-8cf6507efc98",
+        "39cc9d76-0952-4ded-9b39-b97d1e43b9cf",
+        "4d58465c-4703-4c36-ab8f-2f935dc4bee7"
+      ]
+    }
+  ],
+  "browser": "159.0.8154.110",
+  "share": {
+    "patient": "4d58465c-4703-4c36-ab8f-2f935dc4bee7",
+    "qrPixelsDecoded": true,
+    "ciphertextOnlyIssue": true,
+    "cleanContext": true,
+    "previewEqualsPlaintext": true,
+    "resourceTypes": [
+      "Patient",
+      "Observation"
+    ],
+    "wrongCodeHTTP": 401,
+    "changedCiphertextRejected": true,
+    "revokedManifestHTTP": 404,
+    "revokedFileHTTP": 404,
+    "newShareIndependent": true,
+    "expiredManifestHTTPWithAdvancedServerClock": 404,
+    "expiredFileHTTPWithAdvancedServerClock": 404
+  },
+  "completed": "2026-12-25T05:34:50.467Z"
+}
