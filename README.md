@@ -17,6 +17,7 @@
 3. Under **Records → Vital signs**, inspect a dated reading and switch between chart and table. Open an order in **Medication review** and mark it **Unsure**. Enter a walking goal in **My rehab**.
 4. In **Share**, select the reading, reviewed prescription and goal. Leave a second prescription unchecked. Choose **Preview selected entries**, inspect the document, choose an expiry and select **Encrypt and create link**.
 5. Copy the link into a separate private browser window and enter the passcode separately. Compare the recipient's view with the preview. Revoke the share in the patient window and try reopening it as the recipient. Sign out when finished.
+6. **Share by QR code.** As an alternative to copying the link in step 5, show the recipient the QR code under **Shares this session** while the share is active. The recipient scans the code, opens the link, enters the passcode you provide separately and selects **Open passport** to view only the records and answers you chose.
 
 ```mermaid
 flowchart LR
