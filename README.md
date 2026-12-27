@@ -1,6 +1,14 @@
 # RehabPass
 
-A patient-facing SMART on FHIR R4 passport for a first rehabilitation visit. Patients review their records, answer intake questions and choose what a therapist receives.
+## Requirement 1 — Working app and clear purpose
+
+[Open the RehabPass patient demo](https://rehabpass.vercel.app/launch.html)
+
+**Who it is for.** RehabPass is a SMART on FHIR R4 app for patients preparing for their first rehabilitation visit. The demo uses synthetic patient records from SMART Health IT.
+
+**The intake problem.** Patients are often asked to copy prescriptions and past measurements onto a new intake form. Those records can help a therapist prepare, but they leave questions only the patient can answer, such as “Are you taking this medication?” and “What would you like to be able to do?”
+
+**What the patient can do.** The course starter offers a patient summary and QR sharing. RehabPass adds dated comparisons, medication review alongside the original order, rehabilitation questions and a preview of each entry selected for sharing. For example, Adolfo Marquardt can bring a recorded blood pressure reading, mark a prescription as **Unsure**, add a walking goal and leave another prescription out. His therapist can open the selected passport with a SMART Health Link and a separate passcode. [Course starter](https://github.com/samoanGuy7/Smart-App) · [Application navigation](src/main.tsx)
 
 ## Launch the demonstration
 
@@ -9,10 +17,6 @@ A patient-facing SMART on FHIR R4 passport for a first rehabilitation visit. Pat
 3. Under **Records → Vital signs**, inspect a dated reading and switch between chart and table. Open an order in **Medication review** and mark it **Unsure**. Enter a walking goal in **My rehab**.
 4. In **Share**, select the reading, reviewed prescription and goal. Leave a second prescription unchecked. Choose **Preview selected entries**, inspect the document, choose an expiry and select **Encrypt and create link**.
 5. Copy the link into a separate private browser window and enter the passcode separately. Compare the recipient's view with the preview. Revoke the share in the patient window and try reopening it as the recipient. Sign out when finished.
-
-## Requirement 1 — Working application and purpose
-
-The course starter offers a patient summary and QR sharing. RehabPass adds dated comparisons, medication review alongside the original order, questions about missing rehabilitation information and consent for individual entries. A patient can bring a historic blood pressure reading and a new walking goal to the clinic without retyping the reading or disclosing unrelated prescriptions. [Course starter](https://github.com/samoanGuy7/Smart-App) · [Application navigation](src/main.tsx)
 
 ```mermaid
 flowchart LR
